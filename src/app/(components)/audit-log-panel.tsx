@@ -34,6 +34,7 @@ import {
   ShieldCheck,
   Trash2,
   Unlock,
+  Upload,
   type LucideIcon,
 } from "lucide-react";
 
@@ -53,6 +54,7 @@ const EVENT_META: Record<AuditEventType, { label: string; icon: LucideIcon; dest
   credential_added: { label: "Credential added", icon: PlusCircle },
   credential_updated: { label: "Credential updated", icon: FilePenLine },
   credential_deleted: { label: "Credential deleted", icon: Trash2 },
+  credentials_imported: { label: "Credentials imported", icon: Upload },
   vault_exported: { label: "Vault exported", icon: Download },
   account_signed_in: { label: "Signed in", icon: LogIn },
   account_signed_out: { label: "Signed out", icon: LogOut },

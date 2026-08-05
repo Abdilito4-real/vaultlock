@@ -147,6 +147,9 @@ src/
 │   │   ├── password-generator.tsx Configurable secure password generator.
 │   │   ├── pin-dialog.tsx         Export PIN gate (separate from the master
 │   │   │                       password — a local UX safeguard on export).
+│   │   ├── import-dialog.tsx      CSV import: pick a file, preview parsed
+│   │   │                       rows, optionally skip name+username
+│   │   │                       duplicates, one batched write to the vault.
 │   │   ├── biometric-enroll-dialog.tsx  Password-confirmation dialog used to
 │   │   │                       turn on biometrics from Settings, where the
 │   │   │                       password isn't already in hand.
@@ -183,7 +186,12 @@ src/
 │   │   ├── profile.ts          Local display-name metadata — explicitly
 │   │   │                    *not* part of the encrypted vault.
 │   │   ├── pin.ts              Export PIN hashing/verification.
-│   │   └── export.ts           CSV export of decrypted credentials.
+│   │   ├── export.ts           CSV export of decrypted credentials.
+│   │   └── import.ts           CSV import: a small RFC4180-ish parser +
+│   │                        header-alias mapping (accepts VaultLock's own
+│   │                        export plus Chrome/Bitwarden/LastPass-style
+│   │                        column names). Parsing happens entirely
+│   │                        client-side — the file never leaves the browser.
 │   │
 │   └── (hooks)/use-inactivity-timer.ts   Auto-lock after N minutes idle.
 │

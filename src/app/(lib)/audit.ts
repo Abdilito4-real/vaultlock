@@ -22,6 +22,7 @@ export type AuditEventType =
   | "credential_added"
   | "credential_updated"
   | "credential_deleted"
+  | "credentials_imported"
   | "vault_exported"
   | "account_signed_in"
   | "account_signed_out"

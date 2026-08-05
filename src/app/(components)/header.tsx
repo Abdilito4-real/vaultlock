@@ -9,10 +9,12 @@ import { Wordmark } from "./brand";
 import PinDialog from "./pin-dialog";
 import BiometricEnrollDialog from "./biometric-enroll-dialog";
 import AuditLogPanel from "./audit-log-panel";
+import ImportDialog from "./import-dialog";
 import {
   Lock,
   PlusCircle,
   Download,
+  Upload,
   Pencil,
   Check,
   Fingerprint,
@@ -72,6 +74,7 @@ export default function AppHeader() {
   const [isPinOpen, setIsPinOpen] = useState(false);
   const [isBiometricEnrollOpen, setIsBiometricEnrollOpen] = useState(false);
   const [isAuditLogOpen, setIsAuditLogOpen] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
   const [name, setName] = useState("");
   const [isEditingName, setIsEditingName] = useState(false);
   const [pushSupported, setPushSupported] = useState(false);
@@ -173,6 +176,11 @@ export default function AppHeader() {
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
+
+          <Button variant="outline" size="sm" onClick={() => setIsImportOpen(true)}>
+            <Upload className="h-4 w-4 sm:mr-2" />
+            <span className="hidden sm:inline">Import</span>
+          </Button>
 
           <Popover>
             <PopoverTrigger asChild>
@@ -371,6 +379,7 @@ export default function AppHeader() {
         onClose={() => setIsBiometricEnrollOpen(false)}
       />
       <AuditLogPanel isOpen={isAuditLogOpen} onClose={() => setIsAuditLogOpen(false)} />
+      <ImportDialog isOpen={isImportOpen} onClose={() => setIsImportOpen(false)} />
     </>
   );
 }

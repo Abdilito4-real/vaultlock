@@ -58,6 +58,9 @@ interface VaultContextType {
   addCredential: (credential: Omit<Credential, "id" | "createdAt" | "updatedAt">) => Promise<void>;
   updateCredential: (credential: Credential) => Promise<void>;
   deleteCredential: (id: string) => Promise<void>;
+  importCredentials: (
+    credentials: Omit<Credential, "id" | "createdAt" | "updatedAt">[]
+  ) => Promise<number>;
   setClipboardTimeout: (timeout: number) => void;
   enableBiometric: (password: string) => Promise<BiometricEnableResult>;
   disableBiometric: () => void;
@@ -319,6 +322,28 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     logAuditEvent("credential_deleted", deletedName, session?.user.id);
   };
 
+  // Bulk add (CSV import) — deliberately one save + one audit entry for
+  // the whole batch rather than calling addCredential in a loop, which
+  // would re-encrypt and re-push the vault, and spam the audit log, once
+  // per row.
+  const importCredentials = async (
+    creds: Omit<Credential, "id" | "createdAt" | "updatedAt">[]
+  ): Promise<number> => {
+    if (!derivedKey || creds.length === 0) return 0;
+    const now = new Date().toISOString();
+    const newCredentials: Credential[] = creds.map((c) => ({
+      ...c,
+      id: crypto.randomUUID(),
+      createdAt: now,
+      updatedAt: now,
+    }));
+    const updatedCreds = [...credentials, ...newCredentials];
+    setCredentials(updatedCreds);
+    await saveVault(updatedCreds, derivedKey);
+    logAuditEvent("credentials_imported", `${newCredentials.length} credentials`, session?.user.id);
+    return newCredentials.length;
+  };
+
   const setClipboardTimeout = (timeout: number) => {
     setClipboardTimeoutState(timeout);
     const settings = { clipboardTimeout: timeout };
@@ -341,6 +366,7 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     addCredential,
     updateCredential,
     deleteCredential,
+    importCredentials,
     setClipboardTimeout,
     enableBiometric,
     disableBiometric,
