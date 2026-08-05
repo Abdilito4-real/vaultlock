@@ -1,0 +1,18 @@
+<svg width="600" height="150" viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>VaultLock terminal wordmark</title>
+  <rect x="2" y="2" width="596" height="146" rx="16" fill="#0A0A0B" stroke="#241010" stroke-width="2"/>
+
+  <g opacity="0.06" stroke="#FF1B3C" stroke-width="1">
+    <line x1="0" y1="37" x2="600" y2="37"/>
+    <line x1="0" y1="75" x2="600" y2="75"/>
+    <line x1="0" y1="113" x2="600" y2="113"/>
+  </g>
+
+  <circle cx="34" cy="34" r="5" fill="#5A0A16"/>
+  <circle cx="54" cy="34" r="5" fill="#5A0A16"/>
+  <circle cx="74" cy="34" r="5" fill="#FF1B3C"/>
+
+  <text x="40" y="102" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="46" font-weight="700" fill="#FF1B3C">&gt;_</text>
+  <text x="110" y="102" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="46" font-weight="700" fill="#F5F0EE" letter-spacing="1">vault<tspan fill="#FF1B3C">lock</tspan></text>
+  <rect x="486" y="66" width="18" height="36" fill="#FF1B3C"/>
+</svg>
